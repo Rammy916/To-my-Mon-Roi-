@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      text-align: center;
+      padding: 50px;
+      overflow: hidden;
+      position: relative;
+    }
+    h1 {
+      color: #d6336c;
+    }
+    button {
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+    }
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 50%;
+    }
+    #no {
+      background-color: #adb5bd;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 60%;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #6a040f;
+      position: relative;
+      top: 150px;
+    }
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 5s linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-700px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine? 💌</h1>
+
+  <button id="yes" onclick="yesClicked()">Yes ❤️</button>
+  <button id="no">No 😢</button>
+
+  <div id="message"></div>
+
+  <script>
+    const sadMessages = [
+      "Oh no, Mon Roi 😢 don’t say no…",
+      "Please, Mon Roi 🥺 my heart hurts 💔",
+      "Mon Roi, why would you do this to me? 😭",
+      "I’ll be sad forever, Mon Roi… 💔",
+      "Last chance, Mon Roi 🥹 please say yes!"
+    ];
+
+    let noCount = 0;
+    const noBtn = document.getElementById("no");
+
+    // Function for No button to run away
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // Click still triggers sad messages
+    noBtn.addEventListener('click', () => {
+      document.getElementById("message").innerHTML =
+        sadMessages[noCount % sadMessages.length];
+      noCount++;
+    });
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>I knew you would say yes, Mon Roi 💍🤴</h1>
+      `;
+
+      // Start continuous hearts
+      setInterval(createHeart, 200); // new heart every 0.2s
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (20 + Math.random()*30) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>
